@@ -54,8 +54,8 @@
             border-bottom: 1px solid var(--border);
             padding: 14px 0;
         }
-        nav .container { display: flex; justify-content: space-between; align-items: center; }
-        nav .logo { font-weight: 700; font-size: 1.2rem; color: var(--accent); text-decoration: none; }
+        nav .container { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; }
+        nav .logo { font-weight: 700; font-size: 1.2rem; color: var(--accent); text-decoration: none; white-space: nowrap; }
 
         /* MODE TOGGLE */
         .mode-toggle {
@@ -74,7 +74,7 @@
         .mode-toggle button:hover:not(.active) { color: var(--text); }
 
         /* LANG TOGGLE */
-        .nav-controls { display: flex; align-items: center; gap: 12px; }
+        .nav-controls { display: flex; align-items: center; gap: 12px; margin-left: auto; }
         .lang-toggle {
             display: flex; gap: 2px;
             background: var(--bg-highlight); border-radius: 6px; padding: 3px;
@@ -264,6 +264,16 @@
             .mode-toggle button { padding: 6px 14px; font-size: 0.8rem; }
             .nav-controls { gap: 8px; }
             .lang-toggle button { padding: 5px 8px; font-size: 0.75rem; }
+        }
+        /* Keep the nav on one row on 360px phones in both languages.
+           On narrower screens the controls move to a second row instead of being cut off. */
+        @media (max-width: 440px) {
+            .container { padding: 0 16px; }
+            nav .logo { font-size: 1rem; }
+            .mode-toggle { gap: 2px; }
+            .mode-toggle button { padding: 6px 8px; font-size: 0.75rem; }
+            .nav-controls { gap: 6px; }
+            .lang-toggle button { padding: 5px 6px; }
         }
     </style>
 </head>
