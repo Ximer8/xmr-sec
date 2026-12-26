@@ -96,8 +96,10 @@
         .hero h1 span { background: var(--gradient); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .hero p.subtitle {
             font-size: 1.15rem; color: var(--text-muted); max-width: 620px;
-            margin: 0 auto 48px;
+            margin: 0 auto 28px;
         }
+        .hero-actions { margin-bottom: 20px; }
+        .hero-actions .btn-outline { margin-left: 0; }
 
         /* CARDS GRID */
         .cards-grid {
@@ -284,6 +286,9 @@
             <div class="hero-badge"><i class="bi bi-circle-fill status-dot"></i><span data-i18n="hero.badge">Available for remote work</span></div>
             <h1 data-i18n-html="hero.title">Networking & Server Hardening<br>for <span>Your Business</span></h1>
             <p class="subtitle" data-i18n="hero.subtitle">I'm a hands-on network and infrastructure engineer. With spare capacity in my schedule, I decided to offer my well-developed skills to small and medium businesses — at fair rates, without corporate overhead.</p>
+            <div class="hero-actions">
+                <a class="btn btn-outline" href="https://cases.xmr-sec.lol/"><span data-i18n="hero.cases">Lab case studies</span> <i class="bi bi-arrow-right"></i></a>
+            </div>
         </div>
 
         <!-- SERVICE CARDS -->
@@ -724,6 +729,7 @@
     <div class="container">
         <p data-i18n="footer.copy">© 2026 Ximer. Network & Infrastructure Engineering.</p>
         <p style="margin-top:8px;">
+            <a href="https://cases.xmr-sec.lol/" data-i18n="footer.cases">Case studies</a> ·
             <a href="https://github.com/Ximer8">GitHub</a> ·
             <a href="https://linkedin.com/in/ximer-x-4a21b2309">LinkedIn</a> ·
             <a href="https://twitter.com/Ximer_pwn">Twitter</a> ·
@@ -750,6 +756,7 @@
             'hero.badge': 'Available for remote work',
             'hero.title': 'Networking & Server Hardening<br>for <span>Your Business</span>',
             'hero.subtitle': "I'm a hands-on network and infrastructure engineer. With spare capacity in my schedule, I decided to offer my well-developed skills to small and medium businesses — at fair rates, without corporate overhead.",
+            'hero.cases': 'Lab case studies',
             'cards.hardening.title': 'Server Hardening',
             'cards.hardening.desc': 'Lock down your servers against common and advanced threats.',
             'cards.hardening.li1': 'SSH hardening & key-only access',
@@ -821,6 +828,7 @@
             'skills.cat.containers': 'Containers & Orchestration',
             'skills.cat.automation': 'Automation & DevOps',
             'footer.copy': '© 2026 Ximer. Network & Infrastructure Engineering.',
+            'footer.cases': 'Case studies',
             // Dynamic strings
             'selected.count': ' service(s) selected',
             'selected.msg': "Hi! I'm interested in these services:\n\n"
@@ -831,6 +839,7 @@
             'hero.badge': 'Доступний для віддаленої роботи',
             'hero.title': 'Мережі та захист серверів<br>для <span>вашого бізнесу</span>',
             'hero.subtitle': 'Я — практикуючий мережевий та інфраструктурний інженер. Маючи вільний час, вирішив запропонувати свої добре прокачані навички малому та середньому бізнесу — за чесні ціни, без корпоративної надбудови.',
+            'hero.cases': 'Лабораторні кейси',
             'cards.hardening.title': 'Захист серверів',
             'cards.hardening.desc': 'Захистіть ваші сервери від типових та складних атак.',
             'cards.hardening.li1': 'Налаштування SSH та авторизація по ключах',
@@ -902,6 +911,7 @@
             'skills.cat.containers': 'Контейнери та оркестрація',
             'skills.cat.automation': 'Автоматизація та DevOps',
             'footer.copy': '© 2026 Ximer. Мережева та інфраструктурна інженерія.',
+            'footer.cases': 'Кейси',
             // Dynamic strings
             'selected.count': ' послуг(и) обрано',
             'selected.msg': 'Привіт! Мене цікавлять ці послуги:\n\n'
@@ -1141,6 +1151,11 @@
     }
 
     configureContactLinks();
+
+    // Old /site/ua/ URLs redirect here with ?lang=ua.
+    if (new URLSearchParams(window.location.search).get('lang') === 'ua') {
+        switchLang('ua');
+    }
 </script>
 
 </body>
