@@ -18,7 +18,7 @@ The page has two views and two languages. They switch in the browser without a r
 - **Advanced**: select individual services, then copy the request text or open it in Telegram or email.
 - **EN / UA**: the strings are in the `i18n` and `skillI18n` objects in `index.html`. `?lang=ua` opens the Ukrainian version.
 
-Contact links are set in the `CONTACTS` object in `index.html`. There is no build step and no backend. The only external resource is the Bootstrap Icons stylesheet (1.11.3) from jsDelivr.
+Contact links are set in the `CONTACTS` object in `index.html`. The `<head>` has the canonical URL and Open Graph tags for link previews. `og:title` and `og:description` repeat the `<title>` and meta description, so change them together. There is no preview image. There is no build step and no backend. The only external resource is the Bootstrap Icons stylesheet (1.11.3) from jsDelivr.
 
 ## Run locally
 
